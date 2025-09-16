@@ -1,0 +1,46 @@
+<!-- Filtros -->
+
+<form #frm="ngForm">
+<div class="p-4 bg-white shadow">
+    <div class="flex flex-col md:flex-row items-center justify-center gap-4">
+
+        <input type="text" name="nomeFiltro" [(ngModel)]="nomeFiltro" placeholder="Pesquisar pelo nome do local" class="w-full border border-gray-300 p-2 rounded shadow-sm focus:ring
+                    focus:ring-bold" />
+
+        <select name="catFiltro" [(ngModel)]="catFiltro" class="w-full border border-gray-300 p-2 rounded shadow-sm focus:ring
+                       focus:ring-bold">
+            <option [value]="-1">Todas as Categorias</option>
+
+            @for (item of filtercategories; track $index) {
+                <option [value]="item.nome">
+                    {{ item.nome }}
+                </option>
+            }
+
+        </select>
+
+        <button (click)="getByFilters()" class="bg-blue bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-800">
+            Pesquisar
+        </button>
+    </div>
+</div>
+</form>
+
+
+<!-- Listagem Lugares -->
+<div id="lugaresList" class="p-4 grid grid-col-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+    @for (item of places; track $index) {
+        <div class="bg-item shadow rounded overflow-hidden">
+            <img class="w-full h-40 object-cover" [src]="item.urlFoto" [alt]="item.nome"/>
+            <div class="p-4">
+                <h2 class="text-lg font-semibold">{{item.nome}}</h2>
+                <p class="text-gray-500">Categoria: <span class="text-blue-600">{{item.categoria}}</span></p>
+                <p class="text-gray-500">Localização: <span class="text-blue-600">{{item.localizacao}}</span></p>
+                <div>
+                    <span class="text-yellow-500" [innerHTML]="getTotalEstrelas(item)"></span>
+                    <span class="ml-2 text-gray-600">{{item.avaliacao}}</span>
+                </div>
+            </div>
+        </div>
+    }
+</div>
